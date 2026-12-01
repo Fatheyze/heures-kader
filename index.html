@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Heures Zeghoudi Abdelkader</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+/* VOICE work, everyday : la feuille d'heures d'un chauffeur
+   IDEA un carnet de bord / disque de tachygraphe, jaune haute visibilité
+   PICTURE la journée en cours en grand (début, fin, total) puis le mois en lignes
+   COLOUR blanc, encre noire, jaune #ffd400 dominant, rouge repos, vert férié (comme sa feuille)
+   TYPE Outfit 700 + Inter
+   LAYOUT bande jaune (mois + total), carte du jour, liste du mois ; sur PC carte et liste côte à côte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#e4e4e4,#2c2c2c);--card:light-dark(#f6f6f4,#1c1c1c);--yel:#ffd400;--yelink:#141414;--red:light-dark(#d62828,#ff6b6b);--redbg:light-dark(#fdecec,#3a1717);--green:light-dark(#2f7d32,#7fd483);--greenbg:light-dark(#cdeac4,#1d4223);--blue:light-dark(#1f4fd1,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--yel);color:var(--yelink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:20px}
+h1{font:700 26px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--yelink);background:transparent;color:var(--yelink);font:600 20px Outfit;cursor:pointer}
+.nav select{font:600 18px Outfit,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--yelink);border-radius:10px;background:transparent;color:var(--yelink);text-transform:capitalize;max-width:11em}
+.nav select option{color:#141414;background:#fff}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}
+.big b{font:700 clamp(52px,14vw,84px)/1 Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{border-top:2px solid var(--yelink);padding-top:6px;font-size:14px}
+.stats b{display:block;font:700 26px/1.1 Outfit}
+main{display:grid;gap:24px;padding-block:20px 40px}
+@media(min-width:880px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.ed{position:sticky;top:12px}}
+.ed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ed h2{font:700 24px/1.1 Outfit;margin:0 0 4px;letter-spacing:-.01em}
+.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:14px;font-weight:600}
+input[type=time],input[type=text]{width:100%;font:600 22px Outfit,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:52px}
+input[type=text]{font:500 16px Inter}
+input:focus{outline:none;border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;padding:12px 0;border-block:1px solid var(--line)}
+.tot b{font:700 34px Outfit;white-space:nowrap}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tg button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter;cursor:pointer;text-align:left;padding:8px 12px;line-height:1.2}
+.tg button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.tg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg button.on small{color:inherit;opacity:.75}
+.tg button.auto{border-style:dashed}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter;cursor:pointer}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:var(--yelink)}
+.btn.ghost{border-color:var(--line)}
+.status{font-size:13px;color:var(--soft);margin-top:10px;min-height:1.2em}
+.list h3{font:700 20px Outfit;margin:0 0 8px}
+.day{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.day:hover{background:var(--card)}
+.day.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.day .d{font:600 15px Outfit;line-height:1.1}
+.day .d small{display:block;font:400 12px Inter;color:var(--soft);text-transform:capitalize}
+.day .h{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .h em{font-style:normal;color:var(--soft);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis}
+.day .t{font:600 16px Outfit;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:3.4em}
+.tags{display:flex;gap:4px}
+.tag{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:700 12px Inter;border:1.5px solid var(--line);color:var(--soft)}
+.tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.rest{background:var(--redbg)}.day.rest .h{color:var(--red)}
+.day.fer{background:var(--greenbg)}
+.day.today .d{color:var(--blue)}
+.legend{font-size:13px;color:var(--soft);margin:10px 0 0}
+.exp{margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
+.exp p{font-size:14px;color:var(--soft);margin:6px 0 10px}
+</style>
+</head><body>
+
+<header class="pad"><div class="wrap">
+  <div class="top">
+    <h1>Heures Zeghoudi Abdelkader</h1>
+    <div class="nav"><button id="prev" aria-label="Mois précédent">‹</button><select id="mois" aria-label="Choisir le mois"></select><button id="next" aria-label="Mois suivant">›</button></div>
+  </div>
+  <div class="big"><b id="total">0h00</b><small>travaillées ce mois</small></div>
+  <div class="stats">
+    <div><b id="sJours">0</b>jours travaillés</div>
+    <div><b id="sDec">0</b>découchés</div>
+    <div><b id="sRep">0</b>repas du midi</div>
+  </div>
+</div></header>
+
+<div class="pad"><main class="wrap">
+  <section class="ed" id="ed">
+    <h2 id="edTitre"></h2>
+    <p class="hint" id="edHint">Saisis l'heure de début et de fin. Tout s'enregistre tout seul.</p>
+    <div class="times">
+      <label class="f">Début<input type="time" id="debut"></label>
+      <label class="f">Fin<input type="time" id="fin"></label>
+    </div>
+    <div class="tot"><span id="totLib">Total de la journée</span><b id="totJour">0h00</b></div>
+    <div class="tg">
+      <button id="bDec"><span>Découché</span><small>Je dors dehors ce soir</small></button>
+      <button id="bRep"><span>Repas du midi</span><small id="repWhy"></small></button>
+      <button id="bFer"><span>Férié</span><small>Jour férié travaillé</small></button>
+      <button id="bRepos"><span>Repos</span><small>Pas travaillé</small></button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="list">
+    <h3 id="listTitre">Le mois</h3>
+    <div id="jours"></div>
+    <p class="legend">D = découché · R = repas du midi · rouge = repos · vert = férié</p>
+    <div class="exp">
+      <h3>Envoyer le mois</h3>
+      <p>Le PDF reprend tout le mois sous la forme de la feuille, avec le titre « Récapitulatif mensuel ». « Copier » met le mois dans le presse-papier, au format du Google Sheet (Jour, Date, Début, Fin, Total, Repas, Découché, Férié) : il suffit de coller dans la colonne Jour.</p>
+      <div class="row2" style="margin-top:0">
+        <button class="btn pri" id="pdf">Télécharger le PDF du mois</button>
+        <button class="btn" id="copy">Copier pour Google Sheets</button>
+        <button class="btn" id="csv">Télécharger le fichier</button>
+      </div>
+      <div class="status" id="expStatus"></div>
+    </div>
+  </section>
+</main></div>
+
+<script src="config.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();
+let data={};          // { 'AAAA-MM-JJ': {debut,fin,decouche,ferie,repos,lieu,repas(null|bool)} }
+let vue={y:now.getFullYear(),m:now.getMonth()};
+let sel=key(now);
+const SYNC=(window.HEURES_CONFIG&&window.HEURES_CONFIG.syncUrl)||'';
+
+const mins=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m};
+function duree(j){if(!j||j.repos)return 0;const a=mins(j.debut),b=mins(j.fin);if(a==null||b==null)return 0;let d=b-a;if(d<0)d+=1440;return d}
+const fmt=m=>Math.floor(m/60)+'h'+pad(m%60);
+const fmtS=m=>pad(Math.floor(m/60))+':'+pad(m%60)+':00';
+const veille=k=>{const d=fromKey(k);d.setDate(d.getDate()-1);return key(d)};
+const travaille=j=>duree(j)>0;
+
+// Règle repas : jour travaillé, commencé avant midi, et pas de découché la veille.
+function repasAuto(k){
+  const j=data[k];
+  if(!travaille(j))return{v:false,why:'Pas travaillé'};
+  const v=data[veille(k)];
+  if(v&&v.decouche)return{v:false,why:'Découché la veille'};
+  if(mins(j.debut)>=720)return{v:false,why:'Commencé après midi'};
+  return{v:true,why:'Pas de découché la veille'};
+}
+function repas(k){const j=data[k];const a=repasAuto(k);if(j&&typeof j.repas==='boolean'&&travaille(j))return{v:j.repas,why:'Choisi à la main',manuel:true};return a}
+
+function moisJours(){const n=new Date(vue.y,vue.m+1,0).getDate();return Array.from({length:n},(_,i)=>key(new Date(vue.y,vue.m,i+1)))}
+
+function render(){
+  const ms=$('mois');ms.innerHTML='';const y0=Math.min(2026,vue.y),y1=Math.max(now.getFullYear()+1,2027,vue.y);
+  for(let y=y0;y<=y1;y++)for(let m=0;m<12;m++){const o=document.createElement('option');o.value=y+'-'+m;o.textContent=MOIS[m]+' '+y;ms.appendChild(o)}
+  ms.value=vue.y+'-'+vue.m;
+  const ks=moisJours();let tot=0,nj=0,nd=0,nr=0;
+  $('jours').innerHTML=ks.map(k=>{
+    const j=data[k]||{},d=fromKey(k),m=duree(j),r=repas(k).v;
+    tot+=m;if(m)nj++;if(j.decouche)nd++;if(r)nr++;
+    const cls=['day',k===sel?'sel':'',k===key(now)?'today':'',j.ferie?'fer':((!m&&(j.repos||d<now))?'rest':'')].join(' ');
+    const h=m?esc(j.debut)+' – '+esc(j.fin):(j.repos?'Repos':'—');
+    return `<div class="${cls}" data-k="${k}" role="button" tabindex="0"><div class="d">${d.getDate()}<small>${JOURS[d.getDay()].slice(0,3)}</small></div><div class="h">${h}</div><div class="tags"><span class="tag ${j.decouche?'on':''}">D</span><span class="tag ${r?'on':''}">R</span></div><div class="t">${m?fmt(m):''}</div></div>`;
+  }).join('');
+  $('total').textContent=fmt(tot);$('sJours').textContent=nj;$('sDec').textContent=nd;$('sRep').textContent=nr;
+  renderEd();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderEd(){
+  const j=data[sel]||{},d=fromKey(sel);
+  $('edTitre').textContent=(sel===key(now)?"Aujourd'hui, ":'')+JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()];
+  if(document.activeElement!==$('debut'))$('debut').value=j.debut||'';
+  if(document.activeElement!==$('fin'))$('fin').value=j.fin||'';
+  const m=duree(j);$('totJour').textContent=fmt(m);
+  $('totLib').textContent=(mins(j.fin)!=null&&mins(j.fin)<mins(j.debut))?'Total (fin après minuit)':'Total de la journée';
+  const r=repas(sel);
+  $('bDec').classList.toggle('on',!!j.decouche);
+  $('bFer').classList.toggle('on',!!j.ferie);
+  $('bRepos').classList.toggle('on',!!j.repos);
+  $('bRep').classList.toggle('on',r.v);
+  $('bRep').classList.toggle('auto',!r.manuel);
+  $('repWhy').textContent=(r.manuel?'':'Auto : ')+r.why+(r.manuel?' · toucher pour remettre en auto':'');
+}
+
+let timers={};
+function maj(k,patch){
+  const j=Object.assign({},data[k]||{},patch);
+  if(j.repos){j.debut='';j.fin='';}
+  data[k]=j;render();
+  clearTimeout(timers[k]);timers[k]=setTimeout(()=>save(k),400);
+}
+// Hors ligne : tout est d'abord gardé sur cet appareil, puis envoyé dès que la connexion revient.
+let attente={};try{attente=JSON.parse(localStorage.getItem('heures-kader-attente')||'{}')||{}}catch(e){}
+function garde(){try{localStorage.setItem('heures-kader',JSON.stringify(data));localStorage.setItem('heures-kader-attente',JSON.stringify(attente))}catch(e){}}
+function save(k){attente[k]=1;garde();delete timers[k];envoie()}
+let envoi=false;
+async function envoie(){
+  const ks=Object.keys(attente);
+  if(!SYNC){status('Enregistré sur cet appareil');return}
+  if(!navigator.onLine){status(ks.length?'Enregistré sur cet appareil, envoi dès que le réseau revient':'Enregistré sur cet appareil');return}
+  if(envoi||!ks.length){if(!ks.length)status('Enregistré et synchronisé');return}
+  envoi=true;
+  try{
+    const jours={};ks.forEach(k=>{const j=data[k]||{};jours[k]=Object.assign({},j,{total:fmtS(duree(j)),repasCalc:repas(k).v})});
+    const res=await fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'save',jours})});
+    const out=await res.json();if(!out.ok)throw 0;
+    ks.forEach(k=>delete attente[k]);garde();status('Enregistré et synchronisé');
+  }catch(e){status('Enregistré sur cet appareil, envoi dès que le réseau revient')}
+  envoi=false;
+}
+async function recupere(){
+  if(!SYNC||!navigator.onLine)return;
+  try{const res=await fetch(SYNC+'?action=list');const out=await res.json();if(!out.ok)return;
+    const n=Object.assign({},data);Object.keys(out.jours||{}).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&!attente[k]&&!timers[k])n[k]=out.jours[k]});
+    data=n;garde();render();if(Object.keys(attente).length)envoie();else $('status').textContent='Données synchronisées';
+  }catch(e){}
+}
+addEventListener('online',()=>{envoie();recupere()});setInterval(()=>{if(Object.keys(attente).length)envoie()},30000);
+function status(t){$('status').textContent=t+' · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+
+$('debut').addEventListener('change',e=>maj(sel,{debut:e.target.value,repos:false}));
+$('fin').addEventListener('change',e=>maj(sel,{fin:e.target.value,repos:false}));
+$('bDec').onclick=()=>maj(sel,{decouche:!(data[sel]||{}).decouche});
+$('bFer').onclick=()=>maj(sel,{ferie:!(data[sel]||{}).ferie});
+$('bRepos').onclick=()=>{const j=data[sel]||{};maj(sel,j.repos?{repos:false}:{repos:true,decouche:false,repas:null})};
+$('bRep').onclick=()=>{const r=repas(sel);if(!travaille(data[sel])){$('repWhy').textContent='Saisis d\'abord les heures';return}maj(sel,{repas:r.manuel?null:!r.v})};
+$('jours').addEventListener('click',e=>{const r=e.target.closest('.day');if(!r)return;sel=r.dataset.k;render();if(innerWidth<880)$('ed').scrollIntoView({behavior:'smooth',block:'start'})});
+$('jours').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
+function bouge(n){const t=new Date(vue.y,vue.m+n,1);vue.y=t.getFullYear();vue.m=t.getMonth();sel=(vue.y===now.getFullYear()&&vue.m===now.getMonth())?key(now):key(t);render()}
+$('mois').onchange=e=>{const[y,m]=e.target.value.split('-').map(Number);bouge((y-vue.y)*12+(m-vue.m))};
+$('prev').onclick=()=>bouge(-1);$('next').onclick=()=>bouge(1);
+
+// Export au format de la feuille : Jour, Date, Début, Fin, Total, Repas, Découché, Férié
+function lignes(){return moisJours().map(k=>{const j=data[k]||{},d=fromKey(k),m=duree(j);
+  return[JOURS[d.getDay()],pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(),m?j.debut+':00':'00:00:00',m?j.fin+':00':'00:00:00',fmtS(m),repas(k).v?'TRUE':'FALSE',j.decouche?'TRUE':'FALSE',(j.ferie?'FERIE':'')]})}
+function telecharge(name,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('copy').onclick=async()=>{const t=lignes().map(l=>l.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('expStatus').textContent='Copié : '+MOIS[vue.m]+' '+vue.y+'. Colle-le dans la feuille, colonne Jour, première ligne.'}catch(e){$('expStatus').textContent='La copie n\'a pas marché ici, utilise le fichier.'}};
+$('csv').onclick=async()=>{
+  const l=[['Jour','Date','Heure de Début','Heure de Fin','Total Heures','Repas du Midi','Découché',''],...lignes()];
+  const tot=moisJours().reduce((s,k)=>s+duree(data[k]),0);l.push(['','','','TOTAL',fmtS(tot).replace(/^(\d+)/,String(Math.floor(tot/60))),'','','']);
+  const csv='﻿'+l.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const name='HEURES '+MOIS[vue.m].toUpperCase()+' '+vue.y+' KADER.csv';
+  try{telecharge(name,new Blob([csv],{type:'text/csv'}));$('expStatus').textContent='Fichier prêt : '+name}
+  catch(e){$('expStatus').textContent='Téléchargement annulé ou indisponible ici.'}
+};
+
+$('pdf').onclick=async()=>{
+  try{
+    const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error('lib');
+    const doc=new J({unit:'mm',format:'a4'});const W=210,x0=10,cw=[28,26,22,22,22,20,20,30];const cols=cw.reduce((a,b)=>a+b,0);
+    const titre='RÉCAPITULATIF MENSUEL '+MOIS[vue.m].toUpperCase()+' '+vue.y+'  ZEGHOUDI ABDELKADER';
+    doc.setFont('helvetica','normal');doc.setFontSize(15);doc.text(titre,W/2,16,{align:'center'});
+    let y=24;const rh=7.6;
+    const head=['Jour','Date','Début','Fin','Total','Repas midi','Découché',''];
+    doc.setFillColor(255,212,0);doc.rect(x0,y,cols,rh,'F');doc.setFontSize(9);doc.setFont('helvetica','bold');
+    let cx=x0;head.forEach((h,i)=>{doc.text(h,cx+3,y+5);cx+=cw[i]});y+=rh;doc.setFont('helvetica','normal');
+    let tot=0,nd=0,nr=0,nj=0;
+    moisJours().forEach(k=>{
+      const j=data[k]||{},d=fromKey(k),m=duree(j),rp=repas(k).v;tot+=m;if(m)nj++;if(j.decouche)nd++;if(rp)nr++;
+      if(j.ferie){doc.setFillColor(170,215,160);doc.rect(x0,y,cols,rh,'F')}else if(!m){doc.setFillColor(252,205,205);doc.rect(x0,y,cols,rh,'F')}
+      doc.setDrawColor(210);doc.line(x0,y+rh,x0+cols,y+rh);
+      const jr=JOURS[d.getDay()];const vals=[jr.charAt(0).toUpperCase()+jr.slice(1),pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(),m?j.debut+':00':'00:00:00',m?j.fin+':00':'00:00:00',fmtS(m)];
+      doc.setTextColor(m?40:150,m?40:40,m?40:40);cx=x0;vals.forEach((v,i)=>{doc.text(v,cx+3,y+5.1);cx+=cw[i]});
+      [rp,!!j.decouche].forEach(c=>{const bx=cx+7,by=y+1.8;doc.setDrawColor(m?60:170,m?60:90,m?60:90);doc.setLineWidth(.3);doc.rect(bx,by,4,4);if(c){doc.setFillColor(60,60,60);doc.rect(bx,by,4,4,'F');doc.setDrawColor(255);doc.setLineWidth(.6);doc.line(bx+.8,by+2.1,bx+1.7,by+3.1);doc.line(bx+1.7,by+3.1,bx+3.3,by+1)}cx+=cw[5]});
+      doc.setTextColor(40,40,40);doc.setFont('helvetica','bold');const lb=(j.ferie?'FERIE':'');doc.text(doc.splitTextToSize(lb,cw[7]-4)[0]||'',cx+2,y+5.1);doc.setFont('helvetica','normal');
+      doc.setLineWidth(.2);y+=rh;
+    });
+    y+=4;doc.setDrawColor(20);doc.setLineWidth(.5);doc.line(x0,y,x0+cols,y);y+=7;doc.setFontSize(11);doc.setFont('helvetica','bold');doc.setTextColor(20);
+    doc.text('Total heures : '+Math.floor(tot/60)+'h'+pad(tot%60),x0,y);doc.text('Jours travaillés : '+nj,x0+62,y);doc.text('Repas : '+nr,x0+118,y);doc.text('Découchés : '+nd,x0+150,y);
+    const name='RECAPITULATIF '+MOIS[vue.m].toUpperCase()+' '+vue.y+' ZEGHOUDI ABDELKADER.pdf';
+    const blob=doc.output('blob');
+    telecharge(name,blob);$('expStatus').textContent='PDF prêt : '+name;
+  }catch(e){$('expStatus').textContent=(e&&e.message==='lib')?'Le PDF n\'a pas pu être créé, recharge la page.':'Téléchargement annulé ou indisponible ici.'}
+};
+
+// Chargement : d'abord cet appareil, puis le Google Sheet si configuré
+try{data=JSON.parse(localStorage.getItem('heures-kader')||'{}')||{}}catch(e){data={}}
+render();
+$('status').textContent=SYNC?'Synchronisation…':'Données gardées sur cet appareil';
+recupere();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+
+</body></html>
